@@ -36,7 +36,7 @@ hl.bind(
 	mainMod .. " + Q",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit")
 )
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("ghostty -e nvim -c Neotree"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("codium"))
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("thunar"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float())
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
@@ -49,7 +49,13 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("proton-pass"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("hyprsnipper"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("codium"))
--- Window Drag & Resize Mouse Bindings
+-- Wallpaper navigation (Next / Previous)
+hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd("~/.config/hypr/scripts/wp-next.sh"))
+hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd("~/.config/hypr/scripts/wp-prev.sh"))
+-- Screen recording toggle
+hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("/home/tony/.config/hypr/scripts/screenrec.sh"))
+-- Add NotebookLM launcher (e.g. SUPER + N)
+bind = "SUPER, N, exec, google-chrome-stable --app=https://notebooklm.google.com" -- Window Drag & Resize Mouse Bindings
 hl.exec_cmd("hyprctl keyword bind SUPER SHIFT, S, exec, /home/tony/dotfiles/sync-dotfiles.sh")
 hl.exec_cmd("hyprctl keyword bind SUPER ALT, S, exec, /home/tony/.config/hypr/sync-hypr.sh")
 
