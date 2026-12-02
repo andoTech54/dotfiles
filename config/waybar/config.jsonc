@@ -1,103 +1,105 @@
-// -*- mode: jsonc -*-
 {
   "layer": "top",
   "position": "top",
-  "height": 30,
-  "spacing": 6,
+  "height": 28,
+  "exclusive": true,
+  "passthrough": false,
+  "spacing": 4,
+  "fixed-center": true,
+  "margin-top": 4,
+  "margin-left": 8,
+  "margin-right": 8,
   "reload_style_on_change": true,
-
-  // Choose the order of the modules
-  "modules-left": ["hyprland/workspaces"],
-  "modules-center": ["hyprland/window"],
-  "modules-right": [
-    "idle_inhibitor",
-    "pulseaudio",
-    "power-profiles-daemon",
-    "cpu",
-    "memory",
-    "network",
-    "clock",
-    "tray",
-    "custom/power"
+  "modules-left": [
+    "hyprland/window"
   ],
-
-  // Modules configuration
+  "modules-center": [
+    "hyprland/workspaces",
+    "clock"
+  ],
+  "modules-right": [
+    "pulseaudio#microphone",
+    "pulseaudio",
+    "disk",
+    "memory",
+    "temperature",
+    "tray"
+  ],
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 45,
+    "separate-outputs": true
+  },
   "hyprland/workspaces": {
     "disable-scroll": true,
     "all-outputs": true,
-    "format": "{name}",
-    "on-click": "hyprctl dispatch \"hl.dsp.focus({ workspace = {name} })\""
-  },
-
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": {
-      "activated": " ",
-      "deactivated": " "
-    }
-  },
-
-  "pulseaudio": {
-    "format": "{volume}% {icon}",
-    "format-bluetooth": "{volume}% {icon}",
-    "format-muted": " Muted",
-    "format-icons": {
-      "headphone": " ",
-      "hands-free": " ",
-      "headset": " ",
-      "default": [" ", " ", " "]
+    "format": "{name}{windows}",
+    "format-window-separator": "",
+    "window-rewrite-default": "",
+    "window-rewrite": {
+      "class<google-chrome>": " ",
+      "class<com.obsproject.Studio>": " ",
+      "class<openshot-qt>": " 🎬",
+      "class<openshot>": " 🎬",
+      "class<com.mitchellh.ghostty>": " ",
+      "class<codium>": " ",
+      "class<vscodium>": " ",
+      "class<thunar>": " "
     },
-    "on-click": "pavucontrol"
+    "persistent-workspaces": {
+      "*": 10
+    },
+    "on-click": "hyprctl dispatch workspace {name}"
   },
-
-  "power-profiles-daemon": {
-    "format": "{icon}",
-    "tooltip-format": "Power profile: {profile}",
-    "format-icons": {
-      "default": " ",
-      "performance": " ",
-      "balanced": " ",
-      "power-saver": " "
-    }
-  },
-
-  "cpu": {
-    "format": "{usage}%  ",
-    "tooltip": false
-  },
-
-  "memory": {
-    "format": "{}%  "
-  },
-
-  "backlight": {
-    "format": "{percent}% {icon}",
-    "format-icons": ["🌑", "🌘", "🌗", "🌖", "🌕"]
-  },
-
-  "network": {
-    "format": "<span color='#ffffff'><b>LAN:</b></span> {ipaddr}/{cidr}",
-    "format-ethernet": "<span color='#ffffff'><b>LAN:</b></span> {ipaddr}/{cidr}",
-    "format-wifi": "<span color='#ffffff'><b>WiFi:</b></span> {ipaddr}/{cidr}",
-    "format-disconnected": "<span color='#ff5555'>⚠ Disconnected</span>",
-    "tooltip-format": "{ifname} via {gwaddr}",
-    "on-click": "ghostty -e nmtui"
-  },
-
   "clock": {
-    "format": "{:%I:%M %p}",
-    "format-alt": "󰃭  {:%A, %B %d, %Y}",
+    "format": "  {:%I:%M %p}",
+    "format-alt": "󰃭  {:%a, %d %b %Y}",
     "tooltip-format": "<tt><small>{calendar}</small></tt>"
   },
-
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": " {volume}%",
+    "format-source-muted": " Muted",
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+    "on-click-right": "pavucontrol -t 4",
+    "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +5%",
+    "on-scroll-down": "pactl set-source-volume @DEFAULT_SOURCE@ -5%"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-bluetooth": "{icon} {volume}% ",
+    "format-muted": " Muted",
+    "format-icons": {
+      "headphone": "",
+      "hands-free": "",
+      "headset": "",
+      "default": ["", "", ""]
+    },
+    "on-click": "pavucontrol",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+  },
+  "disk": {
+    "interval": 30,
+    "paths": ["/"],
+    "format": " {percentage_used}%",
+    "tooltip-format": "{path}: {used} used of {total} ({free} free)"
+  },
+  "memory": {
+    "interval": 10,
+    "format": " {}%",
+    "tooltip-format": "RAM: {used:0.1f} GiB / {total:0.1f} GiB"
+  },
+  "temperature": {
+    "interval": 10,
+    "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 85,
+    "format": " {temperatureC}°C",
+    "format-critical": " {temperatureC}°C",
+    "tooltip": true
+  },
   "tray": {
     "icon-size": 16,
-    "spacing": 10
-  },
-
-  "custom/power": {
-    "format": " ",
-    "on-click": "wlogout",
-    "tooltip": false
+    "spacing": 8
   }
 }
